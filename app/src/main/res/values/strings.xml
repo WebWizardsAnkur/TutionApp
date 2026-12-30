@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">ClassPro Dark</string>
+    <string name="admin_email">somethingrandomformyself2@gmail.com</string>
+    <string name="local_workspace_notice">Local Workspace • On-device storage</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_classes">Classes</string>
+    <string name="tab_tests">Tests</string>
+    <string name="tab_vault">Vault</string>
+    <string name="tab_hub">Hub</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_account_switcher">Switch active account</string>
+    <string name="cd_admin_shield">Admin access enabled</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_close">Close dialog</string>
+    <string name="cd_add">Add new record</string>
+    <string name="cd_delete">Delete item</string>
+    <string name="cd_edit">Edit item</string>
+    <string name="cd_bookmark">Toggle bookmark</string>
+    <string name="cd_download">Toggle offline save</string>
+</resources>

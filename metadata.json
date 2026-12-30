@@ -1,0 +1,6 @@
+{
+  "name": "ClassPro Dark",
+  "description": "A dark-themed student coaching portal inspired by Studentpro (Classpro) with attendance analytics, smart bunk calculator, schedules, scorecards, study vault, fee tracker, focus timer, and admin account management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

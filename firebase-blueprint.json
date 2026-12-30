@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "StudentAccount": {
+      "title": "StudentAccount",
+      "description": "Student or admin portal profile account in ClassPro Dark.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Firebase Auth UID of the owning user, or 'unclaimed' for admin-created profiles." },
+        "fullName": { "type": "string", "description": "Full display name of the student or admin." },
+        "email": { "type": "string", "description": "Email address associated with the account." },
+        "rollNumber": { "type": "string", "description": "Institute roll number." },
+        "batchName": { "type": "string", "description": "Coaching batch name." },
+        "instituteName": { "type": "string", "description": "Coaching institute name." },
+        "phone": { "type": "string", "description": "Student contact phone number." },
+        "parentPhone": { "type": "string", "description": "Parent or guardian contact number." },
+        "role": { "type": "string", "enum": ["STUDENT", "ADMIN"], "description": "Account role." },
+        "targetAttendance": { "type": "integer", "description": "Target attendance percentage (50 to 100)." },
+        "streakDays": { "type": "integer", "description": "Consecutive active study days." },
+        "xpPoints": { "type": "integer", "description": "Study XP earned from focus sessions and reviews." },
+        "accentKey": { "type": "string", "enum": ["CYAN", "INDIGO", "EMERALD", "AMBER"], "description": "Selected dark-mode accent theme key." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["ownerUid", "fullName", "email", "rollNumber", "batchName", "instituteName", "role", "targetAttendance", "streakDays", "xpPoints", "accentKey", "createdAt", "updatedAt"]
+    },
+    "SubjectItem": {
+      "title": "SubjectItem",
+      "description": "Enrolled subject with cumulative attendance counts.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "faculty": { "type": "string" },
+        "room": { "type": "string" },
+        "attendedClasses": { "type": "integer" },
+        "totalClasses": { "type": "integer" },
+        "colorKey": { "type": "string", "enum": ["CYAN", "INDIGO", "EMERALD", "AMBER", "CORAL", "VIOLET"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "faculty", "room", "attendedClasses", "totalClasses", "colorKey", "createdAt", "updatedAt"]
+    },
+    "LectureSlot": {
+      "title": "LectureSlot",
+      "description": "Scheduled lecture, lab, doubt session, or test slot.",
+      "type": "object",
+      "properties": {
+        "dayOfWeek": { "type": "integer" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "startMinutes": { "type": "integer" },
+        "subjectName": { "type": "string" },
+        "faculty": { "type": "string" },
+        "room": { "type": "string" },
+        "slotType": { "type": "string", "enum": ["LECTURE", "LAB", "DOUBT", "TEST"] },
+        "colorKey": { "type": "string", "enum": ["CYAN", "INDIGO", "EMERALD", "AMBER", "CORAL", "VIOLET"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dayOfWeek", "startTime", "endTime", "startMinutes", "subjectName", "faculty", "room", "slotType", "colorKey", "createdAt", "updatedAt"]
+    },
+    "AttendanceLog": {
+      "title": "AttendanceLog",
+      "description": "Daily attendance log entry for a subject.",
+      "type": "object",
+      "properties": {
+        "subjectName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectName", "dateLabel", "timeLabel", "status", "remarks", "createdAt", "updatedAt"]
+    },
+    "TestScore": {
+      "title": "TestScore",
+      "description": "Academic test scorecard with rank and percentile analytics.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "obtainedMarks": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "classAvg": { "type": "integer" },
+        "rank": { "type": "integer" },
+        "totalStudents": { "type": "integer" },
+        "percentile": { "type": "number" },
+        "remarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "dateLabel", "obtainedMarks", "totalMarks", "classAvg", "rank", "totalStudents", "percentile", "remarks", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Uploaded study notes, answer keys, DPPs, and formula sheets.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "category": { "type": "string", "enum": ["NOTES", "ANSWER_KEY", "DPP", "FORMULA"] },
+        "fileSizeLabel": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "summaryText": { "type": "string" },
+        "downloaded": { "type": "boolean" },
+        "bookmarked": { "type": "boolean" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "category", "fileSizeLabel", "uploadedBy", "dateLabel", "summaryText", "downloaded", "bookmarked", "reviewed", "createdAt", "updatedAt"]
+    },
+    "FeeInstallment": {
+      "title": "FeeInstallment",
+      "description": "Fee installment record and digital receipt metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "dueDate": { "type": "string" },
+        "paidDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["PAID", "PENDING", "OVERDUE"] },
+        "receiptNo": { "type": "string" },
+        "paymentMode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "amount", "dueDate", "paidDate", "status", "receiptNo", "paymentMode", "createdAt", "updatedAt"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "Institute announcement or exam/fee notification.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["EXAM", "SCHEDULE", "FEES", "EVENT"] },
+        "dateLabel": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "dateLabel", "pinned", "read", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro or deep work study focus session.",
+      "type": "object",
+      "properties": {
+        "subjectName": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "modeLabel": { "type": "string" },
+        "dayLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectName", "durationMinutes", "modeLabel", "dayLabel", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/StudentAccount" },
+      "description": "Student and admin accounts; admin (somethingrandomformyself2@gmail.com) can manage all accounts."
+    },
+    "/accounts/{accountId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/SubjectItem" },
+      "description": "Subjects and attendance totals for an account."
+    },
+    "/accounts/{accountId}/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/LectureSlot" },
+      "description": "Timetable lecture slots for an account."
+    },
+    "/accounts/{accountId}/attendance/{logId}": {
+      "schema": { "$ref": "#/entities/AttendanceLog" },
+      "description": "Daily attendance history logs for an account."
+    },
+    "/accounts/{accountId}/tests/{testId}": {
+      "schema": { "$ref": "#/entities/TestScore" },
+      "description": "Test scorecards and performance analytics for an account."
+    },
+    "/accounts/{accountId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Study vault notes, DPPs, answer keys, and formula decks."
+    },
+    "/accounts/{accountId}/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeInstallment" },
+      "description": "Fee installment schedule and receipts for an account."
+    },
+    "/accounts/{accountId}/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeItem" },
+      "description": "Notifications and institute announcements for an account."
+    },
+    "/accounts/{accountId}/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Completed Pomodoro and deep-work study sessions."
+    }
+  }
+}
